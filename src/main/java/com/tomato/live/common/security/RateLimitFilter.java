@@ -44,6 +44,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
         String key = resolveClientKey(request);
         long currentMinute = Instant.now().getEpochSecond() / 60;
+        if (counters.size() > 10_000) {
+            counters.entrySet().removeIf(e -> e.getValue().minute < currentMinute);
+        }
         WindowCounter counter = counters.compute(key, (k, existing) -> {
             if (existing == null || existing.minute != currentMinute) {
                 return new WindowCounter(currentMinute);

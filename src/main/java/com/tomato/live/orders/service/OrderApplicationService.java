@@ -142,7 +142,13 @@ public class OrderApplicationService {
             order.addItem(entity);
         }
 
-        order = orderDao.save(order);
+        try {
+            order = orderDao.save(order);
+        } catch (org.springframework.dao.DataIntegrityViolationException ex) {
+            OrderEntity concurrent = orderDao.findByCustomerIdAndIdempotencyKey(customer.getId(), idempotencyKey)
+                    .orElseThrow(() -> ex);
+            return new CreateOrderResponse(concurrent.getId(), concurrent.getStatus(), concurrent.getTotal(), concurrent.getPaymentStatus());
+        }
         log.info("Order created: orderId={}, customerId={}, restaurantId={}, total={}",
                 order.getId(), customer.getId(), restaurant.getId(), order.getTotal());
 
@@ -158,7 +164,8 @@ public class OrderApplicationService {
         stateMachine.transition(order, targetStatus);
         order = orderDao.save(order);
 
-        if (targetStatus == OrderStatus.DELIVERED && order.getAssignedRiderId() != null) {
+        if ((targetStatus == OrderStatus.DELIVERED || targetStatus == OrderStatus.CANCELLED)
+                && order.getAssignedRiderId() != null) {
             releaseRiderAssignment(order.getId(), order.getAssignedRiderId());
         }
 

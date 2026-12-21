@@ -63,6 +63,10 @@ public class RiderLocationService {
         if (!caller.isAdmin() && (caller.actorId() == null || !caller.actorId().equals(riderId))) {
             throw new ForbiddenException("Rider may only update their own location");
         }
+        if (recordedAt.isAfter(Instant.now().plusSeconds(300))) {
+            throw new com.tomato.live.common.exception.BadRequestException(
+                    "INVALID_TIMESTAMP", "recorded_at cannot be more than 5 minutes in the future");
+        }
 
         RiderEntity rider = riderDao.findById(riderId)
                 .orElseThrow(() -> new ResourceNotFoundException("RIDER_NOT_FOUND", "Rider not found"));
