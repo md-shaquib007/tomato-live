@@ -1,7 +1,8 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.exception.BadRequestException;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.exception.BadRequestException;
 import com.tomato.live.service.RiderLocationService;
 import com.tomato.live.exception.ForbiddenException;
 import com.tomato.live.exception.ResourceNotFoundException;
@@ -30,6 +31,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class RiderLocationServiceImpl implements RiderLocationService {
 
     private final RiderDao riderDao;
@@ -39,23 +41,6 @@ public class RiderLocationServiceImpl implements RiderLocationService {
     private final EtaCalculator etaCalculator;
     private final SseTrackingService trackingService;
     private final TomatoProperties properties;
-
-    public RiderLocationServiceImpl(RiderDao riderDao,
-                                RiderLocationDao riderLocationDao,
-                                OfferDao offerDao,
-                                OrderDao orderDao,
-                                EtaCalculator etaCalculator,
-                                SseTrackingService trackingService,
-                                TomatoProperties properties) {
-        this.riderDao = riderDao;
-        this.riderLocationDao = riderLocationDao;
-        this.offerDao = offerDao;
-        this.orderDao = orderDao;
-        this.etaCalculator = etaCalculator;
-        this.trackingService = trackingService;
-        this.properties = properties;
-    }
-
     @Transactional
     public LocationUpdateResponse updateLocation(UUID riderId,
                                                  double latitude,

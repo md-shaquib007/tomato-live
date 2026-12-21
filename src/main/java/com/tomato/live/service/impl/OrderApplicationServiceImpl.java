@@ -1,7 +1,9 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.exception.ConflictException;
+
+
+import lombok.RequiredArgsConstructor;import lombok.extern.slf4j.Slf4j;import com.tomato.live.exception.ConflictException;
 import com.tomato.live.service.OrderApplicationService;
 import com.tomato.live.service.OrderTotalCalculator;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -38,8 +40,6 @@ import com.tomato.live.dao.RiderLocationDao.LocationSnapshot;
 import com.tomato.live.service.EtaCalculator;
 import com.tomato.live.service.SseTrackingService;
 import com.tomato.live.entity.Role;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -53,10 +53,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class OrderApplicationServiceImpl implements OrderApplicationService {
-
-    private static final Logger log = LoggerFactory.getLogger(OrderApplicationServiceImpl.class);
-
     private final OrderDao orderDao;
     private final CustomerDao customerDao;
     private final RestaurantDao restaurantDao;
@@ -70,35 +69,6 @@ public class OrderApplicationServiceImpl implements OrderApplicationService {
     private final EtaCalculator etaCalculator;
     private final SseTrackingService trackingService;
     private final ObjectMapper objectMapper;
-
-    public OrderApplicationServiceImpl(OrderDao orderDao,
-                                   CustomerDao customerDao,
-                                   RestaurantDao restaurantDao,
-                                   RiderDao riderDao,
-                                   RiderLocationDao riderLocationDao,
-                                   AssignmentDao assignmentDao,
-                                   OutboxEventDao outboxEventDao,
-                                   OrderTotalCalculator totalCalculator,
-                                   OrderStateMachine stateMachine,
-                                   DispatchEventPublisher dispatchEventPublisher,
-                                   EtaCalculator etaCalculator,
-                                   SseTrackingService trackingService,
-                                   ObjectMapper objectMapper) {
-        this.orderDao = orderDao;
-        this.customerDao = customerDao;
-        this.restaurantDao = restaurantDao;
-        this.riderDao = riderDao;
-        this.riderLocationDao = riderLocationDao;
-        this.assignmentDao = assignmentDao;
-        this.outboxEventDao = outboxEventDao;
-        this.totalCalculator = totalCalculator;
-        this.stateMachine = stateMachine;
-        this.dispatchEventPublisher = dispatchEventPublisher;
-        this.etaCalculator = etaCalculator;
-        this.trackingService = trackingService;
-        this.objectMapper = objectMapper;
-    }
-
     @Transactional
     public CreateOrderResponse createOrder(CreateOrderRequest request, String idempotencyKey, AuthenticatedUser caller) {
         if (caller.role() != Role.CUSTOMER) {

@@ -1,6 +1,7 @@
 package com.tomato.live.controller;
 
-import com.tomato.live.security.AuthenticatedUser;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.security.AuthenticatedUser;
 import com.tomato.live.dto.OrderDtos.CreateOrderRequest;
 import com.tomato.live.dto.OrderDtos.CreateOrderResponse;
 import com.tomato.live.dto.OrderDtos.OrderDetailResponse;
@@ -29,14 +30,10 @@ import java.util.UUID;
 @RequestMapping("/api/orders")
 @Validated
 @Tag(name = "Orders", description = "Order creation, status transitions, and retrieval")
+@RequiredArgsConstructor
 public class OrderController {
 
     private final OrderApplicationService orderService;
-
-    public OrderController(OrderApplicationService orderService) {
-        this.orderService = orderService;
-    }
-
     @PostMapping
     @PreAuthorize("hasRole('CUSTOMER')")
     @Operation(summary = "Create a new order with Idempotency-Key")

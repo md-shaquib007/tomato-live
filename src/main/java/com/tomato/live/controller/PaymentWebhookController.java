@@ -1,6 +1,7 @@
 package com.tomato.live.controller;
 
-import com.tomato.live.dto.PaymentDtos.PaymentWebhookResponse;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dto.PaymentDtos.PaymentWebhookResponse;
 import com.tomato.live.service.PaymentWebhookService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,14 +15,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/payments")
 @Tag(name = "Payments", description = "Signed payment webhook processing")
+@RequiredArgsConstructor
 public class PaymentWebhookController {
 
     private final PaymentWebhookService webhookService;
-
-    public PaymentWebhookController(PaymentWebhookService webhookService) {
-        this.webhookService = webhookService;
-    }
-
     @PostMapping("/webhook")
     @Operation(summary = "Process signed payment webhook event")
     public ResponseEntity<PaymentWebhookResponse> handleWebhook(

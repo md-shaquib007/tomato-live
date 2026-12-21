@@ -1,7 +1,9 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.service.AdminService;
+
+
+import lombok.RequiredArgsConstructor;import lombok.extern.slf4j.Slf4j;import com.tomato.live.service.AdminService;
 import com.tomato.live.dto.AdminDtos.AssignRoleRequest;
 import com.tomato.live.dto.AdminDtos.AssignRoleResponse;
 import com.tomato.live.dto.AdminDtos.PendingActorSummary;
@@ -18,8 +20,6 @@ import com.tomato.live.entity.RiderEntity;
 import com.tomato.live.dao.UserDao;
 import com.tomato.live.entity.Role;
 import com.tomato.live.entity.UserEntity;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,28 +27,14 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class AdminServiceImpl implements AdminService {
-
-    private static final Logger log = LoggerFactory.getLogger(AdminServiceImpl.class);
-
     private final UserDao userDao;
     private final CustomerDao customerDao;
     private final RestaurantDao restaurantDao;
     private final RiderDao riderDao;
     private final RiderLocationDao riderLocationDao;
-
-    public AdminServiceImpl(UserDao userDao,
-                        CustomerDao customerDao,
-                        RestaurantDao restaurantDao,
-                        RiderDao riderDao,
-                        RiderLocationDao riderLocationDao) {
-        this.userDao = userDao;
-        this.customerDao = customerDao;
-        this.restaurantDao = restaurantDao;
-        this.riderDao = riderDao;
-        this.riderLocationDao = riderLocationDao;
-    }
-
     @Transactional(readOnly = true)
     public PendingVerificationsResponse listPending() {
         List<PendingActorSummary> restaurants = restaurantDao.findPendingVerification().stream()

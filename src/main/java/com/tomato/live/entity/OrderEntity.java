@@ -11,6 +11,9 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -20,6 +23,9 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "orders")
+@Getter
+@Setter
+@NoArgsConstructor
 public class OrderEntity {
 
     @Id
@@ -110,49 +116,4 @@ public class OrderEntity {
         item.setOrder(this);
         items.add(item);
     }
-
-    public UUID getId() { return id; }
-    public void setId(UUID id) { this.id = id; }
-    public UUID getCustomerId() { return customerId; }
-    public void setCustomerId(UUID customerId) { this.customerId = customerId; }
-    public UUID getRestaurantId() { return restaurantId; }
-    public void setRestaurantId(UUID restaurantId) { this.restaurantId = restaurantId; }
-    public UUID getAssignedRiderId() { return assignedRiderId; }
-    public void setAssignedRiderId(UUID assignedRiderId) { this.assignedRiderId = assignedRiderId; }
-    public String getIdempotencyKey() { return idempotencyKey; }
-    public void setIdempotencyKey(String idempotencyKey) { this.idempotencyKey = idempotencyKey; }
-    public OrderStatus getStatus() { return status; }
-    public void setStatus(OrderStatus status) { this.status = status; }
-    public PaymentStatus getPaymentStatus() { return paymentStatus; }
-    public void setPaymentStatus(PaymentStatus paymentStatus) { this.paymentStatus = paymentStatus; }
-    public BigDecimal getSubtotal() { return subtotal; }
-    public void setSubtotal(BigDecimal subtotal) { this.subtotal = subtotal; }
-    public BigDecimal getDeliveryFee() { return deliveryFee; }
-    public void setDeliveryFee(BigDecimal deliveryFee) { this.deliveryFee = deliveryFee; }
-    public BigDecimal getTotal() { return total; }
-    public void setTotal(BigDecimal total) { this.total = total; }
-    public String getDeliveryLine1() { return deliveryLine1; }
-    public void setDeliveryLine1(String deliveryLine1) { this.deliveryLine1 = deliveryLine1; }
-    public double getDeliveryLatitude() { return deliveryLatitude; }
-    public void setDeliveryLatitude(double deliveryLatitude) { this.deliveryLatitude = deliveryLatitude; }
-    public double getDeliveryLongitude() { return deliveryLongitude; }
-    public void setDeliveryLongitude(double deliveryLongitude) { this.deliveryLongitude = deliveryLongitude; }
-    public Instant getCreatedAt() { return createdAt; }
-    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
-    public Instant getAcceptedAt() { return acceptedAt; }
-    public void setAcceptedAt(Instant acceptedAt) { this.acceptedAt = acceptedAt; }
-    public Instant getReadyAt() { return readyAt; }
-    public void setReadyAt(Instant readyAt) { this.readyAt = readyAt; }
-    public Instant getPickedUpAt() { return pickedUpAt; }
-    public void setPickedUpAt(Instant pickedUpAt) { this.pickedUpAt = pickedUpAt; }
-    public Instant getDeliveredAt() { return deliveredAt; }
-    public void setDeliveredAt(Instant deliveredAt) { this.deliveredAt = deliveredAt; }
-    public Instant getCancelledAt() { return cancelledAt; }
-    public void setCancelledAt(Instant cancelledAt) { this.cancelledAt = cancelledAt; }
-    public long getVersion() { return version; }
-    public void setVersion(long version) { this.version = version; }
-    public List<OrderItemEntity> getItems() { return items; }
-    public void setItems(List<OrderItemEntity> items) { this.items = items; }
 }

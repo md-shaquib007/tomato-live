@@ -1,12 +1,12 @@
 package com.tomato.live.worker;
 
-import com.tomato.live.dao.OfferDao;
+
+
+import lombok.RequiredArgsConstructor;import lombok.extern.slf4j.Slf4j;import com.tomato.live.dao.OfferDao;
 import com.tomato.live.service.DispatchEventPublisher;
 import com.tomato.live.dto.OrderReadyEvent;
 import com.tomato.live.dao.OrderDao;
 import com.tomato.live.entity.OrderEntity;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,22 +16,12 @@ import java.util.List;
 import java.util.UUID;
 
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class PendingDispatchRetryScheduler {
-
-    private static final Logger log = LoggerFactory.getLogger(PendingDispatchRetryScheduler.class);
-
     private final OrderDao orderDao;
     private final OfferDao offerDao;
     private final DispatchEventPublisher publisher;
-
-    public PendingDispatchRetryScheduler(OrderDao orderDao,
-                                         OfferDao offerDao,
-                                         DispatchEventPublisher publisher) {
-        this.orderDao = orderDao;
-        this.offerDao = offerDao;
-        this.publisher = publisher;
-    }
-
     @Scheduled(fixedDelay = 10000)
     @Transactional(readOnly = true)
     public void retryUnassignedReadyOrders() {

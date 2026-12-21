@@ -7,12 +7,18 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "assignments")
+@Getter
+@Setter
+@NoArgsConstructor
 public class AssignmentEntity {
 
     @Id
@@ -43,17 +49,4 @@ public class AssignmentEntity {
             assignedAt = Instant.now();
         }
     }
-
-    public UUID getId() { return id; }
-    public void setId(UUID id) { this.id = id; }
-    public UUID getOrderId() { return orderId; }
-    public void setOrderId(UUID orderId) { this.orderId = orderId; }
-    public UUID getRiderId() { return riderId; }
-    public void setRiderId(UUID riderId) { this.riderId = riderId; }
-    public AssignmentStatus getStatus() { return status; }
-    public void setStatus(AssignmentStatus status) { this.status = status; }
-    public Instant getAssignedAt() { return assignedAt; }
-    public void setAssignedAt(Instant assignedAt) { this.assignedAt = assignedAt; }
-    public Instant getReleasedAt() { return releasedAt; }
-    public void setReleasedAt(Instant releasedAt) { this.releasedAt = releasedAt; }
 }

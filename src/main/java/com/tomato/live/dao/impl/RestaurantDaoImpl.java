@@ -1,7 +1,8 @@
 package com.tomato.live.dao.impl;
 
 
-import com.tomato.live.dao.RestaurantDao;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dao.RestaurantDao;
 import com.tomato.live.entity.RestaurantEntity;
 import org.springframework.stereotype.Repository;
 
@@ -9,14 +10,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
+@RequiredArgsConstructor
 public class RestaurantDaoImpl implements RestaurantDao {
 
     private final RestaurantJpaRepository repository;
-
-    public RestaurantDaoImpl(RestaurantJpaRepository repository) {
-        this.repository = repository;
-    }
-
     @Override
     public RestaurantEntity save(RestaurantEntity restaurant) {
         return repository.save(restaurant);

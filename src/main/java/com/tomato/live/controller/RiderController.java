@@ -1,6 +1,7 @@
 package com.tomato.live.controller;
 
-import com.tomato.live.security.AuthenticatedUser;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.security.AuthenticatedUser;
 import com.tomato.live.entity.AssignmentEntity;
 import com.tomato.live.service.DispatchService;
 import com.tomato.live.dto.RiderDtos.AcceptOfferResponse;
@@ -27,16 +28,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/riders")
 @Tag(name = "Riders", description = "Rider location updates, offers, and offer acceptance")
+@RequiredArgsConstructor
 public class RiderController {
 
     private final RiderLocationService locationService;
     private final DispatchService dispatchService;
-
-    public RiderController(RiderLocationService locationService, DispatchService dispatchService) {
-        this.locationService = locationService;
-        this.dispatchService = dispatchService;
-    }
-
     @PostMapping("/{id}/location")
     @PreAuthorize("hasAnyRole('RIDER', 'ADMIN')")
     @Operation(summary = "Update rider live location in Redis GEO and refresh heartbeat")

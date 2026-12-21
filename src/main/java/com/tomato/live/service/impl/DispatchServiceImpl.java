@@ -1,7 +1,9 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.service.DispatchService;
+
+
+import lombok.RequiredArgsConstructor;import lombok.extern.slf4j.Slf4j;import com.tomato.live.service.DispatchService;
 import com.tomato.live.service.DispatchCandidateSelector;
 import com.tomato.live.exception.ConflictException;
 import com.tomato.live.exception.ForbiddenException;
@@ -27,8 +29,6 @@ import com.tomato.live.entity.RiderEntity;
 import com.tomato.live.service.SseTrackingService;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -45,10 +45,9 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class DispatchServiceImpl implements DispatchService {
-
-    private static final Logger log = LoggerFactory.getLogger(DispatchServiceImpl.class);
-
     private final OrderDao orderDao;
     private final RestaurantDao restaurantDao;
     private final RiderDao riderDao;
@@ -59,29 +58,6 @@ public class DispatchServiceImpl implements DispatchService {
     private final SseTrackingService trackingService;
     private final TomatoProperties properties;
     private final MeterRegistry meterRegistry;
-
-    public DispatchServiceImpl(OrderDao orderDao,
-                           RestaurantDao restaurantDao,
-                           RiderDao riderDao,
-                           RiderLocationDao riderLocationDao,
-                           OfferDao offerDao,
-                           AssignmentDao assignmentDao,
-                           DispatchCandidateSelector candidateSelector,
-                           SseTrackingService trackingService,
-                           TomatoProperties properties,
-                           MeterRegistry meterRegistry) {
-        this.orderDao = orderDao;
-        this.restaurantDao = restaurantDao;
-        this.riderDao = riderDao;
-        this.riderLocationDao = riderLocationDao;
-        this.offerDao = offerDao;
-        this.assignmentDao = assignmentDao;
-        this.candidateSelector = candidateSelector;
-        this.trackingService = trackingService;
-        this.properties = properties;
-        this.meterRegistry = meterRegistry;
-    }
-
     @Transactional
     public Optional<DispatchOfferEntity> dispatchOrder(UUID orderId) {
         OrderEntity order = orderDao.findById(orderId).orElse(null);

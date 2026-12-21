@@ -1,7 +1,9 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.service.PaymentSignatureVerifier;
+
+
+import lombok.RequiredArgsConstructor;import lombok.extern.slf4j.Slf4j;import com.tomato.live.service.PaymentSignatureVerifier;
 import com.tomato.live.service.PaymentWebhookService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tomato.live.exception.BadRequestException;
@@ -16,8 +18,6 @@ import com.tomato.live.entity.PaymentEventEntity;
 import io.micrometer.core.instrument.MeterRegistry;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,31 +30,15 @@ import java.util.Optional;
 import java.util.Set;
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class PaymentWebhookServiceImpl implements PaymentWebhookService {
-
-    private static final Logger log = LoggerFactory.getLogger(PaymentWebhookServiceImpl.class);
-
     private final PaymentSignatureVerifier signatureVerifier;
     private final PaymentEventDao paymentEventDao;
     private final OrderDao orderDao;
     private final ObjectMapper objectMapper;
     private final Validator validator;
     private final MeterRegistry meterRegistry;
-
-    public PaymentWebhookServiceImpl(PaymentSignatureVerifier signatureVerifier,
-                                 PaymentEventDao paymentEventDao,
-                                 OrderDao orderDao,
-                                 ObjectMapper objectMapper,
-                                 Validator validator,
-                                 MeterRegistry meterRegistry) {
-        this.signatureVerifier = signatureVerifier;
-        this.paymentEventDao = paymentEventDao;
-        this.orderDao = orderDao;
-        this.objectMapper = objectMapper;
-        this.validator = validator;
-        this.meterRegistry = meterRegistry;
-    }
-
     @Transactional
     public PaymentWebhookResponse processWebhook(String signatureHeader, String rawBody) {
         long sigTimestamp;

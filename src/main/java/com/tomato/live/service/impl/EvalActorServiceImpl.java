@@ -1,7 +1,8 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.service.EvalActorService;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.service.EvalActorService;
 import com.tomato.live.exception.ForbiddenException;
 import com.tomato.live.security.JwtService;
 import com.tomato.live.config.TomatoProperties;
@@ -31,6 +32,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class EvalActorServiceImpl implements EvalActorService {
 
     private final TomatoProperties properties;
@@ -41,25 +43,6 @@ public class EvalActorServiceImpl implements EvalActorService {
     private final RiderLocationDao riderLocationDao;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
-
-    public EvalActorServiceImpl(TomatoProperties properties,
-                            UserDao userDao,
-                            CustomerDao customerDao,
-                            RestaurantDao restaurantDao,
-                            RiderDao riderDao,
-                            RiderLocationDao riderLocationDao,
-                            PasswordEncoder passwordEncoder,
-                            JwtService jwtService) {
-        this.properties = properties;
-        this.userDao = userDao;
-        this.customerDao = customerDao;
-        this.restaurantDao = restaurantDao;
-        this.riderDao = riderDao;
-        this.riderLocationDao = riderLocationDao;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-    }
-
     @Transactional
     public CreateEvalActorsResponse createActors(CreateEvalActorsRequest request) {
         if (!properties.getEval().isEnabled()) {

@@ -1,6 +1,7 @@
 package com.tomato.live.service;
 
-import com.tomato.live.config.TomatoProperties;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.config.TomatoProperties;
 import com.tomato.live.dao.OfferDao;
 import com.tomato.live.entity.DispatchOfferEntity;
 import com.tomato.live.entity.OfferStatus;
@@ -22,6 +23,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Component
+@RequiredArgsConstructor
 public class SupportTools {
 
     private final OrderDao orderDao;
@@ -30,21 +32,6 @@ public class SupportTools {
     private final OfferDao offerDao;
     private final EtaCalculator etaCalculator;
     private final TomatoProperties properties;
-
-    public SupportTools(OrderDao orderDao,
-                        RiderDao riderDao,
-                        RiderLocationDao riderLocationDao,
-                        OfferDao offerDao,
-                        EtaCalculator etaCalculator,
-                        TomatoProperties properties) {
-        this.orderDao = orderDao;
-        this.riderDao = riderDao;
-        this.riderLocationDao = riderLocationDao;
-        this.offerDao = offerDao;
-        this.etaCalculator = etaCalculator;
-        this.properties = properties;
-    }
-
     public Optional<OrderEntity> get_order_status(UUID orderId) {
         return orderDao.findById(orderId);
     }

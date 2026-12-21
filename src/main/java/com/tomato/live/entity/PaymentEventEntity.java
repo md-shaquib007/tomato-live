@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -12,6 +15,9 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "payment_events")
+@Getter
+@Setter
+@NoArgsConstructor
 public class PaymentEventEntity {
 
     @Id
@@ -47,21 +53,4 @@ public class PaymentEventEntity {
             processedAt = Instant.now();
         }
     }
-
-    public UUID getId() { return id; }
-    public void setId(UUID id) { this.id = id; }
-    public String getExternalEventId() { return externalEventId; }
-    public void setExternalEventId(String externalEventId) { this.externalEventId = externalEventId; }
-    public String getEventType() { return eventType; }
-    public void setEventType(String eventType) { this.eventType = eventType; }
-    public UUID getOrderId() { return orderId; }
-    public void setOrderId(UUID orderId) { this.orderId = orderId; }
-    public BigDecimal getAmount() { return amount; }
-    public void setAmount(BigDecimal amount) { this.amount = amount; }
-    public long getSignatureTimestamp() { return signatureTimestamp; }
-    public void setSignatureTimestamp(long signatureTimestamp) { this.signatureTimestamp = signatureTimestamp; }
-    public Instant getProcessedAt() { return processedAt; }
-    public void setProcessedAt(Instant processedAt) { this.processedAt = processedAt; }
-    public String getPayloadHash() { return payloadHash; }
-    public void setPayloadHash(String payloadHash) { this.payloadHash = payloadHash; }
 }

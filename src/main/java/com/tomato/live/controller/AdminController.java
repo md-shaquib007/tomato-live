@@ -1,6 +1,7 @@
 package com.tomato.live.controller;
 
-import com.tomato.live.dto.AdminDtos.AssignRoleRequest;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dto.AdminDtos.AssignRoleRequest;
 import com.tomato.live.dto.AdminDtos.AssignRoleResponse;
 import com.tomato.live.dto.AdminDtos.PendingVerificationsResponse;
 import com.tomato.live.dto.AdminDtos.VerificationResponse;
@@ -24,14 +25,10 @@ import java.util.UUID;
 @RequestMapping("/api/admin")
 @PreAuthorize("hasRole('ADMIN')")
 @Tag(name = "Admin", description = "Admin role assignment and rider/restaurant verification")
+@RequiredArgsConstructor
 public class AdminController {
 
     private final AdminService adminService;
-
-    public AdminController(AdminService adminService) {
-        this.adminService = adminService;
-    }
-
     @GetMapping("/pending")
     @Operation(summary = "List restaurants and riders pending admin verification")
     public ResponseEntity<PendingVerificationsResponse> listPending() {

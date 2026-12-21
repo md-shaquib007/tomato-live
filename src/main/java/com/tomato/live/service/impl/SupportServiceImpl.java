@@ -1,7 +1,8 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.service.SupportService;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.service.SupportService;
 import com.tomato.live.service.SupportTools;
 import com.tomato.live.security.AuthenticatedUser;
 import com.tomato.live.entity.OrderEntity;
@@ -18,14 +19,10 @@ import java.util.Locale;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class SupportServiceImpl implements SupportService {
 
     private final SupportTools tools;
-
-    public SupportServiceImpl(SupportTools tools) {
-        this.tools = tools;
-    }
-
     @Transactional(readOnly = true)
     public SupportAskResponse ask(SupportAskRequest request, AuthenticatedUser caller) {
         Instant now = Instant.now();

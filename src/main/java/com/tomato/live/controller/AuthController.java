@@ -1,6 +1,7 @@
 package com.tomato.live.controller;
 
-import com.tomato.live.dto.AuthDtos.AuthResponse;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dto.AuthDtos.AuthResponse;
 import com.tomato.live.dto.AuthDtos.LoginRequest;
 import com.tomato.live.dto.AuthDtos.RegisterRequest;
 import com.tomato.live.service.AuthService;
@@ -17,14 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/auth")
 @Tag(name = "Authentication", description = "User registration and JWT login")
+@RequiredArgsConstructor
 public class AuthController {
 
     private final AuthService authService;
-
-    public AuthController(AuthService authService) {
-        this.authService = authService;
-    }
-
     @PostMapping("/register")
     @Operation(summary = "Register a new user and actor profile")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {

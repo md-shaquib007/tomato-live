@@ -1,6 +1,7 @@
 package com.tomato.live.controller;
 
-import com.tomato.live.security.AuthenticatedUser;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.security.AuthenticatedUser;
 import com.tomato.live.dto.OrderDtos.OrderDetailResponse;
 import com.tomato.live.service.OrderApplicationService;
 import com.tomato.live.service.SseTrackingService;
@@ -19,17 +20,11 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/orders")
 @Tag(name = "Tracking", description = "Real-time SSE order and rider tracking")
+@RequiredArgsConstructor
 public class SseTrackingController {
 
     private final OrderApplicationService orderService;
     private final SseTrackingService trackingService;
-
-    public SseTrackingController(OrderApplicationService orderService,
-                                 SseTrackingService trackingService) {
-        this.orderService = orderService;
-        this.trackingService = trackingService;
-    }
-
     @GetMapping(value = "/{id}/track", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @Operation(summary = "Subscribe to real-time SSE tracking events for an order")
     public SseEmitter trackOrder(@PathVariable UUID id,

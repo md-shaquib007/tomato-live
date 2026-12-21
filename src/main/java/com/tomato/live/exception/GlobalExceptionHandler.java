@@ -1,9 +1,8 @@
 package com.tomato.live.exception;
 
-import jakarta.servlet.http.HttpServletRequest;
+
+import lombok.extern.slf4j.Slf4j;import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.dao.CannotAcquireLockException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -26,10 +25,8 @@ import java.util.List;
 import java.util.UUID;
 
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
-
-    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-
     @ExceptionHandler(TomatoException.class)
     public ResponseEntity<ApiErrorResponse> handleTomatoException(TomatoException ex, HttpServletRequest request) {
         return buildResponse(ex.getStatus(), ex.getCode(), ex.getMessage(), request, ex.getDetails());

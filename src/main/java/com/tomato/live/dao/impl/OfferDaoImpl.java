@@ -1,7 +1,8 @@
 package com.tomato.live.dao.impl;
 
 
-import com.tomato.live.dao.OfferDao;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dao.OfferDao;
 import com.tomato.live.entity.DispatchOfferEntity;
 import org.springframework.stereotype.Repository;
 
@@ -12,14 +13,10 @@ import java.util.Set;
 import java.util.UUID;
 
 @Repository
+@RequiredArgsConstructor
 public class OfferDaoImpl implements OfferDao {
 
     private final OfferJpaRepository repository;
-
-    public OfferDaoImpl(OfferJpaRepository repository) {
-        this.repository = repository;
-    }
-
     @Override
     public DispatchOfferEntity save(DispatchOfferEntity offer) {
         return repository.save(offer);

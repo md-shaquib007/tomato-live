@@ -5,12 +5,18 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "rider_locations")
+@Getter
+@Setter
+@NoArgsConstructor
 public class RiderLocationEntity {
 
     @Id
@@ -37,17 +43,4 @@ public class RiderLocationEntity {
             id = UUID.randomUUID();
         }
     }
-
-    public UUID getId() { return id; }
-    public void setId(UUID id) { this.id = id; }
-    public UUID getRiderId() { return riderId; }
-    public void setRiderId(UUID riderId) { this.riderId = riderId; }
-    public double getLatitude() { return latitude; }
-    public void setLatitude(double latitude) { this.latitude = latitude; }
-    public double getLongitude() { return longitude; }
-    public void setLongitude(double longitude) { this.longitude = longitude; }
-    public Double getAccuracyMeters() { return accuracyMeters; }
-    public void setAccuracyMeters(Double accuracyMeters) { this.accuracyMeters = accuracyMeters; }
-    public Instant getRecordedAt() { return recordedAt; }
-    public void setRecordedAt(Instant recordedAt) { this.recordedAt = recordedAt; }
 }

@@ -1,6 +1,7 @@
 package com.tomato.live.controller;
 
-import com.tomato.live.security.AuthenticatedUser;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.security.AuthenticatedUser;
 import com.tomato.live.dto.SupportDtos.SupportAskRequest;
 import com.tomato.live.dto.SupportDtos.SupportAskResponse;
 import com.tomato.live.service.SupportService;
@@ -17,14 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/support")
 @Tag(name = "AI Support", description = "Grounded order support using live database & Redis tools")
+@RequiredArgsConstructor
 public class SupportController {
 
     private final SupportService supportService;
-
-    public SupportController(SupportService supportService) {
-        this.supportService = supportService;
-    }
-
     @PostMapping("/ask")
     @Operation(summary = "Ask a grounded support question about an order")
     public ResponseEntity<SupportAskResponse> ask(

@@ -1,7 +1,8 @@
 package com.tomato.live.dao.impl;
 
 
-import com.tomato.live.dao.RiderLocationDao;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dao.RiderLocationDao;
 import com.tomato.live.entity.RiderLocationEntity;
 import org.springframework.data.geo.Circle;
 import org.springframework.data.geo.Distance;
@@ -22,6 +23,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
+@RequiredArgsConstructor
 public class RiderLocationDaoImpl implements RiderLocationDao {
 
     private static final String GEO_KEY = "riders:geo";
@@ -30,13 +32,6 @@ public class RiderLocationDaoImpl implements RiderLocationDao {
 
     private final StringRedisTemplate redisTemplate;
     private final RiderLocationJpaRepository historyRepository;
-
-    public RiderLocationDaoImpl(StringRedisTemplate redisTemplate,
-                                RiderLocationJpaRepository historyRepository) {
-        this.redisTemplate = redisTemplate;
-        this.historyRepository = historyRepository;
-    }
-
     @Override
     public void saveGeoLocation(UUID riderId,
                                 double latitude,

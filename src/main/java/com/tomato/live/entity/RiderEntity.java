@@ -6,12 +6,18 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "riders")
+@Getter
+@Setter
+@NoArgsConstructor
 public class RiderEntity {
 
     @Id
@@ -58,27 +64,4 @@ public class RiderEntity {
     public boolean hasAvailableCapacity() {
         return currentLoad < capacity;
     }
-
-    public UUID getId() { return id; }
-    public void setId(UUID id) { this.id = id; }
-    public UUID getUserId() { return userId; }
-    public void setUserId(UUID userId) { this.userId = userId; }
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public int getCapacity() { return capacity; }
-    public void setCapacity(int capacity) { this.capacity = capacity; }
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
-    public boolean isOnline() { return online; }
-    public void setOnline(boolean online) { this.online = online; }
-    public Instant getLastSeenAt() { return lastSeenAt; }
-    public void setLastSeenAt(Instant lastSeenAt) { this.lastSeenAt = lastSeenAt; }
-    public int getCurrentLoad() { return currentLoad; }
-    public void setCurrentLoad(int currentLoad) { this.currentLoad = currentLoad; }
-    public Double getCurrentLatitude() { return currentLatitude; }
-    public void setCurrentLatitude(Double currentLatitude) { this.currentLatitude = currentLatitude; }
-    public Double getCurrentLongitude() { return currentLongitude; }
-    public void setCurrentLongitude(Double currentLongitude) { this.currentLongitude = currentLongitude; }
-    public long getVersion() { return version; }
-    public void setVersion(long version) { this.version = version; }
 }

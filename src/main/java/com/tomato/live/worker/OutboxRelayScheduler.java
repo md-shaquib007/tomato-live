@@ -1,12 +1,12 @@
 package com.tomato.live.worker;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+
+
+import lombok.RequiredArgsConstructor;import lombok.extern.slf4j.Slf4j;import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tomato.live.dao.OutboxEventDao;
 import com.tomato.live.entity.OutboxEventEntity;
 import com.tomato.live.service.DispatchEventPublisher;
 import com.tomato.live.dto.OrderReadyEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,22 +15,12 @@ import java.time.Instant;
 import java.util.List;
 
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class OutboxRelayScheduler {
-
-    private static final Logger log = LoggerFactory.getLogger(OutboxRelayScheduler.class);
-
     private final OutboxEventDao outboxEventDao;
     private final DispatchEventPublisher publisher;
     private final ObjectMapper objectMapper;
-
-    public OutboxRelayScheduler(OutboxEventDao outboxEventDao,
-                                DispatchEventPublisher publisher,
-                                ObjectMapper objectMapper) {
-        this.outboxEventDao = outboxEventDao;
-        this.publisher = publisher;
-        this.objectMapper = objectMapper;
-    }
-
     @Scheduled(fixedDelay = 1000)
     @Transactional
     public void relayOutboxEvents() {

@@ -1,6 +1,8 @@
 package com.tomato.live.simulator;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+
+
+import lombok.RequiredArgsConstructor;import lombok.extern.slf4j.Slf4j;import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tomato.live.security.AuthenticatedUser;
 import com.tomato.live.dao.CustomerDao;
 import com.tomato.live.entity.CustomerEntity;
@@ -26,8 +28,6 @@ import com.tomato.live.dao.UserDao;
 import com.tomato.live.entity.Role;
 import com.tomato.live.entity.UserEntity;
 import com.tomato.live.config.TomatoProperties;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -42,10 +42,9 @@ import java.util.Map;
 import java.util.UUID;
 
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class DispatchSimulator {
-
-    private static final Logger log = LoggerFactory.getLogger(DispatchSimulator.class);
-
     public record SimulationReport(
             int totalRiders,
             int totalOrders,
@@ -70,35 +69,6 @@ public class DispatchSimulator {
     private final PasswordEncoder passwordEncoder;
     private final ObjectMapper objectMapper;
     private final TomatoProperties properties;
-
-    public DispatchSimulator(UserDao userDao,
-                             CustomerDao customerDao,
-                             RestaurantDao restaurantDao,
-                             RiderDao riderDao,
-                             OfferDao offerDao,
-                             AssignmentDao assignmentDao,
-                             RiderLocationService locationService,
-                             OrderApplicationService orderService,
-                             PaymentWebhookService paymentWebhookService,
-                             DispatchService dispatchService,
-                             PasswordEncoder passwordEncoder,
-                             ObjectMapper objectMapper,
-                             TomatoProperties properties) {
-        this.userDao = userDao;
-        this.customerDao = customerDao;
-        this.restaurantDao = restaurantDao;
-        this.riderDao = riderDao;
-        this.offerDao = offerDao;
-        this.assignmentDao = assignmentDao;
-        this.locationService = locationService;
-        this.orderService = orderService;
-        this.paymentWebhookService = paymentWebhookService;
-        this.dispatchService = dispatchService;
-        this.passwordEncoder = passwordEncoder;
-        this.objectMapper = objectMapper;
-        this.properties = properties;
-    }
-
     public SimulationReport runSimulation(int riderCount, int orderCount) throws Exception {
         String batch = UUID.randomUUID().toString().substring(0, 8);
         String hash = passwordEncoder.encode("sim-pass");

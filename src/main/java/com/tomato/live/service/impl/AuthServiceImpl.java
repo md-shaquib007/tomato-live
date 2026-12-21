@@ -1,7 +1,8 @@
 package com.tomato.live.service.impl;
 
 
-import com.tomato.live.service.AuthService;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.service.AuthService;
 import com.tomato.live.dto.AuthDtos.AuthResponse;
 import com.tomato.live.dto.AuthDtos.LoginRequest;
 import com.tomato.live.dto.AuthDtos.RegisterRequest;
@@ -25,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
     private final UserDao userDao;
@@ -33,21 +35,6 @@ public class AuthServiceImpl implements AuthService {
     private final RiderDao riderDao;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
-
-    public AuthServiceImpl(UserDao userDao,
-                       CustomerDao customerDao,
-                       RestaurantDao restaurantDao,
-                       RiderDao riderDao,
-                       PasswordEncoder passwordEncoder,
-                       JwtService jwtService) {
-        this.userDao = userDao;
-        this.customerDao = customerDao;
-        this.restaurantDao = restaurantDao;
-        this.riderDao = riderDao;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-    }
-
     @Transactional
     public AuthResponse register(RegisterRequest request) {
         String email = request.email().trim().toLowerCase();

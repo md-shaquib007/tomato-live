@@ -1,7 +1,8 @@
 package com.tomato.live.dao.impl;
 
 
-import com.tomato.live.dao.RiderDao;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dao.RiderDao;
 import com.tomato.live.entity.RiderEntity;
 import org.springframework.stereotype.Repository;
 
@@ -11,14 +12,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
+@RequiredArgsConstructor
 public class RiderDaoImpl implements RiderDao {
 
     private final RiderJpaRepository repository;
-
-    public RiderDaoImpl(RiderJpaRepository repository) {
-        this.repository = repository;
-    }
-
     @Override
     public RiderEntity save(RiderEntity rider) {
         return repository.save(rider);

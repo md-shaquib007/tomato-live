@@ -1,7 +1,8 @@
 package com.tomato.live.dao.impl;
 
 
-import com.tomato.live.dao.OrderDao;
+
+import lombok.RequiredArgsConstructor;import com.tomato.live.dao.OrderDao;
 import com.tomato.live.entity.OrderEntity;
 import org.springframework.stereotype.Repository;
 
@@ -10,14 +11,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
+@RequiredArgsConstructor
 public class OrderDaoImpl implements OrderDao {
 
     private final OrderJpaRepository repository;
-
-    public OrderDaoImpl(OrderJpaRepository repository) {
-        this.repository = repository;
-    }
-
     @Override
     public OrderEntity save(OrderEntity order) {
         return repository.save(order);
