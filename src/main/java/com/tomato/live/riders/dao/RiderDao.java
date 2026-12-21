@@ -14,5 +14,6 @@ public interface RiderDao {
     Optional<RiderEntity> findByUserId(UUID userId);
     List<RiderEntity> findAllByIdIn(List<UUID> ids);
     long countStaleOnlineRiders(Instant cutoff);
+    List<UUID> findStaleOnlineRiderIds(Instant cutoff);
     int markStaleRidersOffline(Instant cutoff);
 }

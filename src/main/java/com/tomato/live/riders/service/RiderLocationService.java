@@ -71,6 +71,17 @@ public class RiderLocationService {
         RiderEntity rider = riderDao.findById(riderId)
                 .orElseThrow(() -> new ResourceNotFoundException("RIDER_NOT_FOUND", "Rider not found"));
 
+        // Ignore out-of-order older GPS packets so rider coordinates never regress
+        if (rider.getLastSeenAt() != null && recordedAt.isBefore(rider.getLastSeenAt())) {
+            return new LocationUpdateResponse(
+                    riderId,
+                    rider.getCurrentLatitude() != null ? rider.getCurrentLatitude() : latitude,
+                    rider.getCurrentLongitude() != null ? rider.getCurrentLongitude() : longitude,
+                    rider.getLastSeenAt(),
+                    rider.isOnline()
+            );
+        }
+
         Duration ttl = Duration.ofSeconds(properties.getDispatch().getRiderOfflineSeconds());
         riderLocationDao.saveGeoLocation(riderId, latitude, longitude, accuracyMeters, recordedAt, ttl);
 

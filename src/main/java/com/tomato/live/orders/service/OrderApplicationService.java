@@ -106,6 +106,11 @@ public class OrderApplicationService {
         Optional<OrderEntity> existing = orderDao.findByCustomerIdAndIdempotencyKey(customer.getId(), idempotencyKey);
         if (existing.isPresent()) {
             OrderEntity o = existing.get();
+            if (!o.getRestaurantId().equals(request.restaurantId())) {
+                throw new com.tomato.live.common.exception.ConflictException(
+                        "IDEMPOTENCY_KEY_REUSED",
+                        "Idempotency-Key was already used for a different order");
+            }
             return new CreateOrderResponse(o.getId(), o.getStatus(), o.getTotal(), o.getPaymentStatus());
         }
 

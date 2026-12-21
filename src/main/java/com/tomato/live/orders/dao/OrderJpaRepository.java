@@ -21,4 +21,7 @@ interface OrderJpaRepository extends JpaRepository<OrderEntity, UUID> {
 
     @Query("SELECT o FROM OrderEntity o WHERE o.assignedRiderId = :riderId AND o.status IN ('READY', 'PICKED_UP')")
     List<OrderEntity> findActiveOrdersByRiderId(@Param("riderId") UUID riderId);
+
+    @Query(value = "SELECT * FROM orders WHERE status = 'READY' AND assigned_rider_id IS NULL ORDER BY ready_at ASC LIMIT :limit", nativeQuery = true)
+    List<OrderEntity> findReadyUnassignedOrders(@Param("limit") int limit);
 }

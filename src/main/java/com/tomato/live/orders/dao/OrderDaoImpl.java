@@ -40,4 +40,9 @@ public class OrderDaoImpl implements OrderDao {
     public List<OrderEntity> findActiveOrdersByRiderId(UUID riderId) {
         return repository.findActiveOrdersByRiderId(riderId);
     }
+
+    @Override
+    public List<OrderEntity> findReadyUnassignedOrders(int limit) {
+        return repository.findReadyUnassignedOrders(limit);
+    }
 }

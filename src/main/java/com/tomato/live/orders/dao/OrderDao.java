@@ -12,4 +12,5 @@ public interface OrderDao {
     Optional<OrderEntity> findByIdForUpdate(UUID id);
     Optional<OrderEntity> findByCustomerIdAndIdempotencyKey(UUID customerId, String idempotencyKey);
     List<OrderEntity> findActiveOrdersByRiderId(UUID riderId);
+    List<OrderEntity> findReadyUnassignedOrders(int limit);
 }

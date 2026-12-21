@@ -28,7 +28,7 @@ interface OfferJpaRepository extends JpaRepository<DispatchOfferEntity, UUID> {
     @Query("SELECT o FROM DispatchOfferEntity o WHERE o.orderId = :orderId AND o.status = 'ACTIVE' AND o.expiresAt > :now")
     Optional<DispatchOfferEntity> findActiveOfferByOrderId(@Param("orderId") UUID orderId, @Param("now") Instant now);
 
-    @Query("SELECT o FROM DispatchOfferEntity o WHERE o.status = 'ACTIVE' AND o.expiresAt <= :now")
+    @Query(value = "SELECT * FROM dispatch_offers WHERE status = 'ACTIVE' AND expires_at <= :now LIMIT 50 FOR UPDATE SKIP LOCKED", nativeQuery = true)
     List<DispatchOfferEntity> findExpiredActiveOffers(@Param("now") Instant now);
 
     @Query("SELECT DISTINCT o.riderId FROM DispatchOfferEntity o WHERE o.orderId = :orderId")

@@ -21,6 +21,6 @@ public class OutboxEventDaoImpl implements OutboxEventDao {
 
     @Override
     public List<OutboxEventEntity> findUnpublished() {
-        return repository.findTop50ByPublishedFalseOrderByCreatedAtAsc();
+        return repository.findTop50UnpublishedForUpdateSkipLocked();
     }
 }

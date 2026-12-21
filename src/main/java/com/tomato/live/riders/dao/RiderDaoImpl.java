@@ -48,6 +48,11 @@ public class RiderDaoImpl implements RiderDao {
     }
 
     @Override
+    public List<UUID> findStaleOnlineRiderIds(Instant cutoff) {
+        return repository.findStaleOnlineRiderIds(cutoff);
+    }
+
+    @Override
     public int markStaleRidersOffline(Instant cutoff) {
         return repository.markStaleRidersOffline(cutoff);
     }
