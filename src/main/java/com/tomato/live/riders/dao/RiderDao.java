@@ -1,0 +1,18 @@
+package com.tomato.live.riders.dao;
+
+import com.tomato.live.riders.entity.RiderEntity;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface RiderDao {
+    RiderEntity save(RiderEntity rider);
+    Optional<RiderEntity> findById(UUID id);
+    Optional<RiderEntity> findByIdForUpdate(UUID id);
+    Optional<RiderEntity> findByUserId(UUID userId);
+    List<RiderEntity> findAllByIdIn(List<UUID> ids);
+    long countStaleOnlineRiders(Instant cutoff);
+    int markStaleRidersOffline(Instant cutoff);
+}
