@@ -3,7 +3,7 @@ package com.tomato.live.integration;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tomato.live.config.TomatoProperties;
-import com.tomato.live.payments.service.PaymentSignatureVerifier;
+import com.tomato.live.service.PaymentSignatureVerifier;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;

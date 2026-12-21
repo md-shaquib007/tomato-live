@@ -2,8 +2,8 @@ package com.tomato.live.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tomato.live.common.security.JwtService;
-import com.tomato.live.users.entity.Role;
+import com.tomato.live.security.JwtService;
+import com.tomato.live.entity.Role;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;

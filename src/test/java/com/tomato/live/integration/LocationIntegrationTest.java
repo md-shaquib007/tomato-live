@@ -2,7 +2,7 @@ package com.tomato.live.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tomato.live.riders.dao.RiderLocationDao;
+import com.tomato.live.dao.RiderLocationDao;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
