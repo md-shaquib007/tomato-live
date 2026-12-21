@@ -68,6 +68,7 @@ class RiderLocationServiceTest {
 
         RiderEntity rider = new RiderEntity();
         rider.setId(riderId);
+        rider.setActive(true);
         rider.setOnline(true);
         rider.setLastSeenAt(latest);
         rider.setCurrentLatitude(12.98);
@@ -91,6 +92,7 @@ class RiderLocationServiceTest {
 
         RiderEntity rider = new RiderEntity();
         rider.setId(riderId);
+        rider.setActive(true);
         rider.setOnline(false);
 
         when(riderDao.findById(riderId)).thenReturn(Optional.of(rider));

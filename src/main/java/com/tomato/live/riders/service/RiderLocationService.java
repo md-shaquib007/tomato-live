@@ -71,6 +71,10 @@ public class RiderLocationService {
         RiderEntity rider = riderDao.findById(riderId)
                 .orElseThrow(() -> new ResourceNotFoundException("RIDER_NOT_FOUND", "Rider not found"));
 
+        if (!rider.isActive()) {
+            throw new ForbiddenException("Rider account is pending admin verification or suspended");
+        }
+
         // Ignore out-of-order older GPS packets so rider coordinates never regress
         if (rider.getLastSeenAt() != null && recordedAt.isBefore(rider.getLastSeenAt())) {
             return new LocationUpdateResponse(

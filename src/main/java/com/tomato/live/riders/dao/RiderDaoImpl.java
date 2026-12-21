@@ -43,6 +43,11 @@ public class RiderDaoImpl implements RiderDao {
     }
 
     @Override
+    public List<RiderEntity> findPendingVerification() {
+        return repository.findByActiveFalse();
+    }
+
+    @Override
     public long countStaleOnlineRiders(Instant cutoff) {
         return repository.countStaleOnlineRiders(cutoff);
     }

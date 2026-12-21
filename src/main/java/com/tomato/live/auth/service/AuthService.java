@@ -4,6 +4,7 @@ import com.tomato.live.auth.dto.AuthDtos.AuthResponse;
 import com.tomato.live.auth.dto.AuthDtos.LoginRequest;
 import com.tomato.live.auth.dto.AuthDtos.RegisterRequest;
 import com.tomato.live.common.exception.ConflictException;
+import com.tomato.live.common.exception.ForbiddenException;
 import com.tomato.live.common.exception.UnauthorizedException;
 import com.tomato.live.common.security.JwtService;
 import com.tomato.live.customers.dao.CustomerDao;
@@ -52,15 +53,21 @@ public class AuthService {
             throw new ConflictException("EMAIL_EXISTS", "Email is already registered");
         }
 
+        Role requestedRole = request.role() != null ? request.role() : Role.CUSTOMER;
+        if (requestedRole == Role.ADMIN) {
+            throw new ForbiddenException("ADMIN role cannot be self-assigned during public registration");
+        }
+
         UserEntity user = new UserEntity();
         user.setEmail(email);
         user.setPasswordHash(passwordEncoder.encode(request.password()));
-        user.setRole(request.role());
+        user.setRole(requestedRole);
         user = userDao.save(user);
 
         UUID actorId = createActorProfile(user, request);
+        boolean verified = (requestedRole == Role.CUSTOMER);
         String token = jwtService.generateToken(user.getId(), user.getEmail(), user.getRole(), actorId);
-        return new AuthResponse(user.getId(), actorId, user.getEmail(), user.getRole(), token);
+        return new AuthResponse(user.getId(), actorId, user.getEmail(), user.getRole(), verified, token);
     }
 
     @Transactional(readOnly = true)
@@ -74,8 +81,9 @@ public class AuthService {
         }
 
         UUID actorId = resolveActorId(user);
+        boolean verified = isActorVerified(user);
         String token = jwtService.generateToken(user.getId(), user.getEmail(), user.getRole(), actorId);
-        return new AuthResponse(user.getId(), actorId, user.getEmail(), user.getRole(), token);
+        return new AuthResponse(user.getId(), actorId, user.getEmail(), user.getRole(), verified, token);
     }
 
     private UUID createActorProfile(UserEntity user, RegisterRequest request) {
@@ -94,7 +102,8 @@ public class AuthService {
                 r.setName(request.name());
                 r.setLatitude(request.latitude() != null ? request.latitude() : 12.9716);
                 r.setLongitude(request.longitude() != null ? request.longitude() : 77.5946);
-                r.setActive(true);
+                // Requires admin verification before operating
+                r.setActive(false);
                 yield restaurantDao.save(r).getId();
             }
             case RIDER -> {
@@ -102,12 +111,21 @@ public class AuthService {
                 rider.setUserId(user.getId());
                 rider.setName(request.name());
                 rider.setCapacity(request.capacity() != null ? request.capacity() : 2);
-                rider.setActive(true);
+                // Requires admin verification before going online or accepting offers
+                rider.setActive(false);
                 rider.setOnline(false);
                 rider.setCurrentLoad(0);
                 yield riderDao.save(rider).getId();
             }
             case ADMIN -> user.getId();
+        };
+    }
+
+    private boolean isActorVerified(UserEntity user) {
+        return switch (user.getRole()) {
+            case CUSTOMER, ADMIN -> true;
+            case RESTAURANT -> restaurantDao.findByUserId(user.getId()).map(RestaurantEntity::isActive).orElse(false);
+            case RIDER -> riderDao.findByUserId(user.getId()).map(RiderEntity::isActive).orElse(false);
         };
     }
 

@@ -29,4 +29,9 @@ public class RestaurantDaoImpl implements RestaurantDao {
     public Optional<RestaurantEntity> findByUserId(UUID userId) {
         return repository.findByUserId(userId);
     }
+
+    @Override
+    public java.util.List<RestaurantEntity> findPendingVerification() {
+        return repository.findByActiveFalse();
+    }
 }

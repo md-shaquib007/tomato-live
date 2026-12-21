@@ -229,6 +229,11 @@ public class OrderApplicationService {
                 if (!order.getRestaurantId().equals(caller.actorId())) {
                     throw new ForbiddenException("Restaurant cannot update an unrelated order");
                 }
+                RestaurantEntity rest = restaurantDao.findById(order.getRestaurantId())
+                        .orElseThrow(() -> new ResourceNotFoundException("RESTAURANT_NOT_FOUND", "Restaurant not found"));
+                if (!rest.isActive()) {
+                    throw new ForbiddenException("Restaurant account is pending admin verification or suspended");
+                }
                 if (targetStatus != OrderStatus.ACCEPTED && targetStatus != OrderStatus.READY) {
                     throw new ForbiddenException("Restaurant may only transition orders to ACCEPTED or READY");
                 }
@@ -236,6 +241,11 @@ public class OrderApplicationService {
             case RIDER -> {
                 if (order.getAssignedRiderId() == null || !order.getAssignedRiderId().equals(caller.actorId())) {
                     throw new ForbiddenException("Rider may only update their assigned order");
+                }
+                var rider = riderDao.findById(caller.actorId())
+                        .orElseThrow(() -> new ResourceNotFoundException("RIDER_NOT_FOUND", "Rider not found"));
+                if (!rider.isActive()) {
+                    throw new ForbiddenException("Rider account is pending admin verification or suspended");
                 }
                 if (targetStatus != OrderStatus.PICKED_UP && targetStatus != OrderStatus.DELIVERED) {
                     throw new ForbiddenException("Rider may only transition orders to PICKED_UP or DELIVERED");

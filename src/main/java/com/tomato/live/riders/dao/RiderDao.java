@@ -13,6 +13,7 @@ public interface RiderDao {
     Optional<RiderEntity> findByIdForUpdate(UUID id);
     Optional<RiderEntity> findByUserId(UUID userId);
     List<RiderEntity> findAllByIdIn(List<UUID> ids);
+    List<RiderEntity> findPendingVerification();
     long countStaleOnlineRiders(Instant cutoff);
     List<UUID> findStaleOnlineRiderIds(Instant cutoff);
     int markStaleRidersOffline(Instant cutoff);

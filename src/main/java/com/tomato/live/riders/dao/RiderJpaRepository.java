@@ -22,6 +22,7 @@ interface RiderJpaRepository extends JpaRepository<RiderEntity, UUID> {
     Optional<RiderEntity> findByUserId(UUID userId);
 
     List<RiderEntity> findAllByIdIn(List<UUID> ids);
+    List<RiderEntity> findByActiveFalse();
 
     @Query("SELECT COUNT(r) FROM RiderEntity r WHERE r.online = true AND (r.lastSeenAt IS NULL OR r.lastSeenAt < :cutoff)")
     long countStaleOnlineRiders(@Param("cutoff") Instant cutoff);

@@ -3,7 +3,6 @@ package com.tomato.live.auth.dto;
 import com.tomato.live.users.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
@@ -16,7 +15,7 @@ public final class AuthDtos {
     public record RegisterRequest(
             @NotBlank @Email String email,
             @NotBlank @Size(min = 6, max = 128) String password,
-            @NotNull Role role,
+            Role role,
             @NotBlank String name,
             Double latitude,
             Double longitude,
@@ -33,6 +32,7 @@ public final class AuthDtos {
             UUID actorId,
             String email,
             Role role,
+            boolean verified,
             String token
     ) {}
 }
