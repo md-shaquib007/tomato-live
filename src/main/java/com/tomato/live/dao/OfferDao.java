@@ -19,4 +19,5 @@ public interface OfferDao {
     Set<UUID> findTriedRiderIdsForOrder(UUID orderId);
     List<DispatchOfferEntity> findByOrderId(UUID orderId);
     int cancelOtherActiveOffers(UUID orderId, UUID acceptedOfferId);
+    int cancelAllActiveOffersForOrder(UUID orderId);
 }

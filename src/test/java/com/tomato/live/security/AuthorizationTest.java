@@ -68,7 +68,7 @@ class AuthorizationTest {
         EtaCalculator etaCalculator = new EtaCalculator(props);
         orderService = new OrderApplicationServiceImpl(
                 orderDao, customerDao, restaurantDao, riderDao, riderLocationDao,
-                assignmentDao, outboxEventDao, new OrderTotalCalculator(),
+                assignmentDao, offerDao, outboxEventDao, new OrderTotalCalculator(),
                 new OrderStateMachine(), publisher, etaCalculator, trackingService, new ObjectMapper()
         );
         dispatchService = new DispatchServiceImpl(

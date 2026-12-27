@@ -14,6 +14,7 @@ import com.tomato.live.security.AuthenticatedUser;
 import com.tomato.live.dao.CustomerDao;
 import com.tomato.live.entity.CustomerEntity;
 import com.tomato.live.dao.AssignmentDao;
+import com.tomato.live.dao.OfferDao;
 import com.tomato.live.dao.OutboxEventDao;
 import com.tomato.live.entity.AssignmentStatus;
 import com.tomato.live.entity.OutboxEventEntity;
@@ -62,6 +63,7 @@ public class OrderApplicationServiceImpl implements OrderApplicationService {
     private final RiderDao riderDao;
     private final RiderLocationDao riderLocationDao;
     private final AssignmentDao assignmentDao;
+    private final OfferDao offerDao;
     private final OutboxEventDao outboxEventDao;
     private final OrderTotalCalculator totalCalculator;
     private final OrderStateMachine stateMachine;
@@ -143,9 +145,11 @@ public class OrderApplicationServiceImpl implements OrderApplicationService {
         stateMachine.transition(order, targetStatus);
         order = orderDao.save(order);
 
-        if ((targetStatus == OrderStatus.DELIVERED || targetStatus == OrderStatus.CANCELLED)
-                && order.getAssignedRiderId() != null) {
-            releaseRiderAssignment(order.getId(), order.getAssignedRiderId());
+        if (targetStatus == OrderStatus.DELIVERED || targetStatus == OrderStatus.CANCELLED) {
+            offerDao.cancelAllActiveOffersForOrder(order.getId());
+            if (order.getAssignedRiderId() != null) {
+                releaseRiderAssignment(order.getId(), order.getAssignedRiderId());
+            }
         }
 
         if (targetStatus == OrderStatus.READY) {

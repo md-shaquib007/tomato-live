@@ -75,6 +75,8 @@ public class AdminServiceImpl implements AdminService {
         UserEntity user = userDao.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("USER_NOT_FOUND", "User not found"));
         user.setRole(request.role());
+        // Revoke existing JWTs that carry the previous role claim
+        user.setTokenVersion(user.getTokenVersion() + 1);
         userDao.save(user);
 
         UUID actorId = ensureVerifiedActorProfile(user, request);

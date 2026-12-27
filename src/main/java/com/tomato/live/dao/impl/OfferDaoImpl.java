@@ -66,4 +66,9 @@ public class OfferDaoImpl implements OfferDao {
     public int cancelOtherActiveOffers(UUID orderId, UUID acceptedOfferId) {
         return repository.cancelOtherActiveOffers(orderId, acceptedOfferId);
     }
+
+    @Override
+    public int cancelAllActiveOffersForOrder(UUID orderId) {
+        return repository.cancelAllActiveOffersForOrder(orderId);
+    }
 }

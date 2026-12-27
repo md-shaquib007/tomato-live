@@ -102,7 +102,12 @@ public class PaymentWebhookServiceImpl implements PaymentWebhookService {
         event.setSignatureTimestamp(sigTimestamp);
         event.setProcessedAt(Instant.now());
         event.setPayloadHash(sha256Hex(rawBody));
-        paymentEventDao.save(event);
+        try {
+            paymentEventDao.save(event);
+        } catch (org.springframework.dao.DataIntegrityViolationException ex) {
+            meterRegistry.counter("tomato.payments.webhook", "outcome", "duplicate").increment();
+            return new PaymentWebhookResponse(true, true, request.id(), order.getId(), order.getPaymentStatus().name());
+        }
 
         meterRegistry.counter("tomato.payments.webhook", "outcome", "success").increment();
         log.info("Payment processed: eventId={}, orderId={}, type={}, paymentStatus={}",

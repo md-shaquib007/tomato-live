@@ -39,4 +39,8 @@ interface OfferJpaRepository extends JpaRepository<DispatchOfferEntity, UUID> {
     @Modifying
     @Query("UPDATE DispatchOfferEntity o SET o.status = 'CANCELLED' WHERE o.orderId = :orderId AND o.id <> :acceptedOfferId AND o.status = 'ACTIVE'")
     int cancelOtherActiveOffers(@Param("orderId") UUID orderId, @Param("acceptedOfferId") UUID acceptedOfferId);
+
+    @Modifying
+    @Query("UPDATE DispatchOfferEntity o SET o.status = 'CANCELLED' WHERE o.orderId = :orderId AND o.status = 'ACTIVE'")
+    int cancelAllActiveOffersForOrder(@Param("orderId") UUID orderId);
 }
