@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${PORT:${SERVER_PORT:8080}}
   shutdown: graceful
 
 spring:
@@ -8,9 +8,7 @@ spring:
   application:
     name: tomato-live
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato}
-    username: ${DATABASE_USERNAME:tomato}
-    password: ${DATABASE_PASSWORD:tomato}
+    url: postgresql://neondb_owner:npg_f1z3rvSYQNDe@ep-cold-scene-bn5t8z21-pooler.c-10.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
     hikari:
       maximum-pool-size: 20
       minimum-idle: 5
@@ -35,11 +33,17 @@ spring:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_SSL:false}
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME:guest}
     password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
+    ssl:
+      enabled: ${RABBITMQ_SSL:false}
     listener:
       simple:
         default-requeue-rejected: false
@@ -86,8 +90,10 @@ tomato:
     stale-location-seconds: 45
     stale-location-buffer-minutes: 3
   rate-limit:
-    enabled: true
-    requests-per-minute: 300
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    requests-per-minute: ${RATE_LIMIT_RPM:2000}
+  infra:
+    mode: ${TOMATO_INFRA_MODE:full}
   admin:
     seed-enabled: ${ADMIN_SEED_ENABLED:true}
     email: ${ADMIN_EMAIL:admin@tomato.local}

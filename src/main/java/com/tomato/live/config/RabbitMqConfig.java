@@ -7,10 +7,12 @@ import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.QueueBuilder;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@ConditionalOnProperty(name = "tomato.infra.mode", havingValue = "full", matchIfMissing = true)
 public class RabbitMqConfig {
 
     public static final String DISPATCH_EXCHANGE = "tomato.dispatch.exchange";

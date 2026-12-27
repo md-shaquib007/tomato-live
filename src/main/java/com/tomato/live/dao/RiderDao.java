@@ -16,5 +16,6 @@ public interface RiderDao {
     List<RiderEntity> findPendingVerification();
     long countStaleOnlineRiders(Instant cutoff);
     List<UUID> findStaleOnlineRiderIds(Instant cutoff);
+    List<RiderEntity> findOnlineActiveRidersWithHeartbeatAfter(Instant cutoff);
     int markStaleRidersOffline(Instant cutoff);
 }

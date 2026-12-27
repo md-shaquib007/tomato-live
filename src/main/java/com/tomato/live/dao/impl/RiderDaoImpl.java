@@ -57,6 +57,11 @@ public class RiderDaoImpl implements RiderDao {
     }
 
     @Override
+    public List<RiderEntity> findOnlineActiveRidersWithHeartbeatAfter(Instant cutoff) {
+        return repository.findOnlineActiveRidersWithHeartbeatAfter(cutoff);
+    }
+
+    @Override
     public int markStaleRidersOffline(Instant cutoff) {
         return repository.markStaleRidersOffline(cutoff);
     }

@@ -4,6 +4,7 @@ package com.tomato.live.dao.impl;
 
 import lombok.RequiredArgsConstructor;import com.tomato.live.dao.RiderLocationDao;
 import com.tomato.live.entity.RiderLocationEntity;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.data.geo.Circle;
 import org.springframework.data.geo.Distance;
 import org.springframework.data.geo.GeoResult;
@@ -24,6 +25,7 @@ import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
+@ConditionalOnProperty(name = "tomato.infra.mode", havingValue = "full", matchIfMissing = true)
 public class RiderLocationDaoImpl implements RiderLocationDao {
 
     private static final String GEO_KEY = "riders:geo";

@@ -67,7 +67,7 @@ docker compose up -d postgres redis rabbitmq
 
 ## Database Migrations
 
-Flyway runs automatically on startup using `src/main/resources/db/migration/V1__create_users.sql` through `V6__create_indexes_and_constraints.sql`. Hibernate `ddl-auto` is set to `validate`.
+Flyway runs automatically on startup using `src/main/resources/db/migration/V1__create_users.sql` through `V7__add_user_security_and_password_reset.sql`. Hibernate `ddl-auto` is set to `validate`.
 
 ## Running Tests
 
@@ -175,13 +175,39 @@ Or on Linux/macOS:
   - Rate limiting uses an in-memory per-instance sliding window; for multi-instance deployments, swap to Redis-backed rate limiting.
   - AI Support uses deterministic tool-driven synthesis when no external LLM key is configured.
 
-## Deployment Instructions
+## Deployment Instructions (100% Free Tier)
 
-Build the container image and deploy with managed PostgreSQL, Redis, and RabbitMQ:
-```bash
-docker build -t tomato-live:1.0.0 .
-```
-Set all required environment variables (`DATABASE_URL`, `REDIS_HOST`, `RABBITMQ_HOST`, `JWT_SECRET`, `PAYMENT_WEBHOOK_SECRET`, `EVAL_MODE=false`) in your cloud platform.
+> **Note on Vercel**: Vercel only runs serverless Node.js/Python/Go functions and does not host Java 21 Spring Boot JARs or persistent background workers/SSE. Deploy the provided `Dockerfile` on **Render** (Free Web Service) or **Koyeb** (Free Nano) to get a live HTTPS URL.
+
+### Option A: Single-Database Free Tier (`db-only` mode — $0, no Redis/RabbitMQ required)
+If you only have a free PostgreSQL database (e.g. **Neon** or **Supabase**):
+1. Deploy this repo as a Docker Web Service on Render/Koyeb.
+2. Set environment variables:
+   - `SPRING_PROFILES_ACTIVE=db-only`
+   - `DATABASE_URL=jdbc:postgresql://<host>:5432/<db>?sslmode=require`
+   - `DATABASE_USERNAME=<user>`
+   - `DATABASE_PASSWORD=<password>`
+   - `JWT_SECRET=<at-least-32-char-random-secret>`
+   - `PAYMENT_WEBHOOK_SECRET=whsec_aiopen_r2_test`
+   - `ADMIN_EMAIL=admin@tomato.local`
+   - `ADMIN_PASSWORD=<strong-admin-password>`
+   - `EVAL_MODE=true` (when running evaluator tests)
+
+### Option B: Full Managed Free Tier (Neon + Upstash Redis + CloudAMQP)
+1. **PostgreSQL**: Neon (`sslmode=require`)
+2. **Redis**: Upstash Redis (`REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `REDIS_SSL=true`)
+3. **RabbitMQ**: CloudAMQP Little Lemur (`RABBITMQ_HOST`, `RABBITMQ_PORT=5671`, `RABBITMQ_USERNAME`, `RABBITMQ_PASSWORD`, `RABBITMQ_VIRTUAL_HOST`, `RABBITMQ_SSL=true`)
+4. Leave `SPRING_PROFILES_ACTIVE=local` (or `prod`) and `TOMATO_INFRA_MODE=full`.
+
+## Seeded Admin & Security Endpoints
+
+- **Initial Admin**: Seeded on startup via `ADMIN_EMAIL` / `ADMIN_PASSWORD` (`admin@tomato.local` / `Admin@Tomato123` in `local`/`test`).
+- **Registration**: `POST /api/auth/register` defaults to `CUSTOMER`, blocks `ADMIN`, and creates `RIDER`/`RESTAURANT` profiles as `active=false` until verified by an `ADMIN` via `POST /api/admin/riders/{id}/verify` or `POST /api/admin/restaurants/{id}/verify`.
+- **Password & Session Security**:
+  - `POST /api/auth/change-password` (authenticated) — updates password and revokes prior JWTs
+  - `POST /api/auth/forgot-password` (public, enumeration-safe) — issues 15-min SHA-256-hashed reset token
+  - `POST /api/auth/reset-password` (public) — resets password and revokes prior JWTs
+  - `POST /api/auth/logout-all` (authenticated) — revokes all active JWTs via `token_version`
 
 ## AI Usage Log
 
