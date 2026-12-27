@@ -3,17 +3,24 @@ server:
   shutdown: graceful
 
 spring:
+  config:
+    import: optional:file:.env[.properties]
   lifecycle:
     timeout-per-shutdown-phase: 30s
   application:
     name: tomato-live
   datasource:
-    url: postgresql://neondb_owner:npg_f1z3rvSYQNDe@ep-cold-scene-bn5t8z21-pooler.c-10.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato}
+    username: ${DATABASE_USERNAME:tomato}
+    password: ${DATABASE_PASSWORD:tomato}
     hikari:
-      maximum-pool-size: 20
-      minimum-idle: 5
-      connection-timeout: 5000
-      leak-detection-threshold: 10000
+      maximum-pool-size: ${DB_POOL_MAX:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+      connection-timeout: 30000
+      idle-timeout: 300000
+      max-lifetime: 600000
+      keepalive-time: 60000
+      leak-detection-threshold: 30000
   jpa:
     hibernate:
       ddl-auto: validate
@@ -29,11 +36,14 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+    connect-retries: 3
+    connect-retries-interval: 5
   data:
     redis:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD:}
+      timeout: 10s
       ssl:
         enabled: ${REDIS_SSL:false}
   rabbitmq:

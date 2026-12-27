@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: tomato-live
+    runtime: docker
+    plan: free
+    region: ohio
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/info
+    envVars:
+      - key: TOMATO_INFRA_MODE
+        value: full
+      - key: SPRING_PROFILES_ACTIVE
+        value: local
+      - key: EVAL_MODE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        value: "6379"
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_SSL
+        value: "true"
+      - key: RABBITMQ_HOST
+        sync: false
+      - key: RABBITMQ_PORT
+        value: "5671"
+      - key: RABBITMQ_USERNAME
+        sync: false
+      - key: RABBITMQ_PASSWORD
+        sync: false
+      - key: RABBITMQ_VIRTUAL_HOST
+        sync: false
+      - key: RABBITMQ_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: ADMIN_SEED_ENABLED
+        value: "true"
+      - key: ADMIN_EMAIL
+        value: admin@tomato.local
+      - key: ADMIN_PASSWORD
+        sync: false
