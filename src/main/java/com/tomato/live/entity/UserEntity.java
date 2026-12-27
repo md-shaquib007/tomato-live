@@ -35,6 +35,18 @@ public class UserEntity {
     @Column(nullable = false, length = 32)
     private Role role;
 
+    @Column(name = "token_version", nullable = false)
+    private long tokenVersion = 0;
+
+    @Column(name = "failed_login_attempts", nullable = false)
+    private int failedLoginAttempts = 0;
+
+    @Column(name = "locked_until")
+    private Instant lockedUntil;
+
+    @Column(name = "password_changed_at")
+    private Instant passwordChangedAt;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 

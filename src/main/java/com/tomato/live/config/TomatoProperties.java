@@ -12,6 +12,8 @@ public class TomatoProperties {
     private Eval eval = new Eval();
     private Dispatch dispatch = new Dispatch();
     private RateLimit rateLimit = new RateLimit();
+    private Admin admin = new Admin();
+    private Security security = new Security();
 
     public Jwt getJwt() { return jwt; }
     public void setJwt(Jwt jwt) { this.jwt = jwt; }
@@ -23,6 +25,10 @@ public class TomatoProperties {
     public void setDispatch(Dispatch dispatch) { this.dispatch = dispatch; }
     public RateLimit getRateLimit() { return rateLimit; }
     public void setRateLimit(RateLimit rateLimit) { this.rateLimit = rateLimit; }
+    public Admin getAdmin() { return admin; }
+    public void setAdmin(Admin admin) { this.admin = admin; }
+    public Security getSecurity() { return security; }
+    public void setSecurity(Security security) { this.security = security; }
 
     public static class Jwt {
         private String secret;
@@ -84,5 +90,31 @@ public class TomatoProperties {
         public void setEnabled(boolean enabled) { this.enabled = enabled; }
         public int getRequestsPerMinute() { return requestsPerMinute; }
         public void setRequestsPerMinute(int requestsPerMinute) { this.requestsPerMinute = requestsPerMinute; }
+    }
+
+    public static class Admin {
+        private boolean seedEnabled = true;
+        private String email = "admin@tomato.local";
+        private String password = "";
+
+        public boolean isSeedEnabled() { return seedEnabled; }
+        public void setSeedEnabled(boolean seedEnabled) { this.seedEnabled = seedEnabled; }
+        public String getEmail() { return email; }
+        public void setEmail(String email) { this.email = email; }
+        public String getPassword() { return password; }
+        public void setPassword(String password) { this.password = password; }
+    }
+
+    public static class Security {
+        private int maxFailedLogins = 5;
+        private int lockoutMinutes = 15;
+        private int resetTokenMinutes = 15;
+
+        public int getMaxFailedLogins() { return maxFailedLogins; }
+        public void setMaxFailedLogins(int maxFailedLogins) { this.maxFailedLogins = maxFailedLogins; }
+        public int getLockoutMinutes() { return lockoutMinutes; }
+        public void setLockoutMinutes(int lockoutMinutes) { this.lockoutMinutes = lockoutMinutes; }
+        public int getResetTokenMinutes() { return resetTokenMinutes; }
+        public void setResetTokenMinutes(int resetTokenMinutes) { this.resetTokenMinutes = resetTokenMinutes; }
     }
 }

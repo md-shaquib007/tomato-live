@@ -34,13 +34,20 @@ public class JwtService {
         this.expirationSeconds = properties.getJwt().getExpirationSeconds();
     }
 
+    public record ParsedToken(AuthenticatedUser user, long tokenVersion) {}
+
     public String generateToken(UUID userId, String email, Role role, UUID actorId) {
+        return generateToken(userId, email, role, actorId, 0L);
+    }
+
+    public String generateToken(UUID userId, String email, Role role, UUID actorId, long tokenVersion) {
         Instant now = Instant.now();
         Instant exp = now.plusSeconds(expirationSeconds);
         var builder = Jwts.builder()
                 .subject(userId.toString())
                 .claim("email", email)
                 .claim("role", role.name())
+                .claim("tv", tokenVersion)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(exp));
         if (actorId != null) {
@@ -50,6 +57,10 @@ public class JwtService {
     }
 
     public AuthenticatedUser parseToken(String token) {
+        return parseTokenWithVersion(token).user();
+    }
+
+    public ParsedToken parseTokenWithVersion(String token) {
         Claims claims = Jwts.parser()
                 .verifyWith(signingKey)
                 .build()
@@ -61,7 +72,9 @@ public class JwtService {
         Role role = Role.valueOf(claims.get("role", String.class));
         String actorStr = claims.get("actor_id", String.class);
         UUID actorId = actorStr != null ? UUID.fromString(actorStr) : null;
-        return new AuthenticatedUser(userId, email, role, actorId);
+        Number tv = claims.get("tv", Number.class);
+        long tokenVersion = tv != null ? tv.longValue() : 0L;
+        return new ParsedToken(new AuthenticatedUser(userId, email, role, actorId), tokenVersion);
     }
 
     private static byte[] sha256(byte[] input) {

@@ -88,6 +88,14 @@ tomato:
   rate-limit:
     enabled: true
     requests-per-minute: 300
+  admin:
+    seed-enabled: ${ADMIN_SEED_ENABLED:true}
+    email: ${ADMIN_EMAIL:admin@tomato.local}
+    password: ${ADMIN_PASSWORD:}
+  security:
+    max-failed-logins: ${MAX_FAILED_LOGINS:5}
+    lockout-minutes: ${LOCKOUT_MINUTES:15}
+    reset-token-minutes: ${RESET_TOKEN_MINUTES:15}
 
 logging:
   pattern:

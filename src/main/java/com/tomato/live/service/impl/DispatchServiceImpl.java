@@ -60,7 +60,7 @@ public class DispatchServiceImpl implements DispatchService {
     private final MeterRegistry meterRegistry;
     @Transactional
     public Optional<DispatchOfferEntity> dispatchOrder(UUID orderId) {
-        OrderEntity order = orderDao.findById(orderId).orElse(null);
+        OrderEntity order = orderDao.findByIdForUpdate(orderId).orElse(null);
         if (order == null || order.getStatus() != OrderStatus.READY || order.getAssignedRiderId() != null) {
             return Optional.empty();
         }

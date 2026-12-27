@@ -2,8 +2,6 @@ package com.tomato.live.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tomato.live.security.JwtService;
-import com.tomato.live.entity.Role;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -21,7 +19,6 @@ class AdminOnboardingIntegrationTest extends AbstractIntegrationTest {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
-    @Autowired private JwtService jwtService;
 
     @Test
     void enforcesDefaultCustomerRoleBlocksSelfAdminAndRequiresAdminVerificationForRidersAndRestaurants() throws Exception {
@@ -31,7 +28,7 @@ class AdminOnboardingIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email":"cust-%s@tomato.local","password":"password123","name":"Default Customer"}
+                                {"email":"cust-%s@tomato.local","password":"Password@123","name":"Default Customer"}
                                 """.formatted(suffix)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.role").value("CUSTOMER"))
@@ -41,7 +38,7 @@ class AdminOnboardingIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email":"hacker-%s@tomato.local","password":"password123","role":"ADMIN","name":"Attacker"}
+                                {"email":"hacker-%s@tomato.local","password":"Password@123","role":"ADMIN","name":"Attacker"}
                                 """.formatted(suffix)))
                 .andExpect(status().isForbidden());
 
@@ -49,7 +46,7 @@ class AdminOnboardingIntegrationTest extends AbstractIntegrationTest {
         String riderJson = mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email":"rider-%s@tomato.local","password":"password123","role":"RIDER","name":"New Rider"}
+                                {"email":"rider-%s@tomato.local","password":"Password@123","role":"RIDER","name":"New Rider"}
                                 """.formatted(suffix)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.role").value("RIDER"))
@@ -68,8 +65,17 @@ class AdminOnboardingIntegrationTest extends AbstractIntegrationTest {
                                 """.formatted(Instant.now())))
                 .andExpect(status().isForbidden());
 
-        // 4. Admin lists pending and approves rider
-        String adminToken = jwtService.generateToken(UUID.randomUUID(), "admin@tomato.local", Role.ADMIN, UUID.randomUUID());
+        // 4. Login as seeded ADMIN, list pending, and approve rider
+        String adminLoginJson = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"email":"admin@tomato.local","password":"Admin@Tomato123"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.role").value("ADMIN"))
+                .andReturn().getResponse().getContentAsString();
+
+        String adminToken = objectMapper.readTree(adminLoginJson).get("token").asText();
 
         mockMvc.perform(get("/api/admin/pending")
                         .header("Authorization", "Bearer " + adminToken))
